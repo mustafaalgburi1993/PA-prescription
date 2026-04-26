@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="slides-format" content="viewport" />
+  <title>Physical Activity Prescription: What Every Clinician Should Know</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-bg: #f7fbfc;
+      --color-bg-deep: #eaf7fb;
+      --color-surface: #ffffff;
+      --color-text: #0f172a;
+      --color-text-secondary: #334155;
+      --color-text-muted: #64748b;
+      --color-accent-1: #0f766e;
+      --color-accent-2: #06b6d4;
+      --color-accent-3: #22c55e;
+      --color-glass-bg: rgba(255,255,255,0.90);
+      --color-glass-border: rgba(15,23,42,0.08);
+      --color-vignette: rgba(15,23,42,0.05);
+      --font-display: 'Manrope', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+    }
+  </style>
+  <style>
+    :root { --color-bg: #f7fbfc; --color-text: #0f172a; --glow-color-rgb: 15,118,110; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { background: var(--color-bg); margin: 0; }
+    body { font-family: 'Manrope', sans-serif; color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(0.96); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; overflow: hidden; }
+    .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+    .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1180px; padding: clamp(1.5rem, 4vw, 4rem); }
+    .nav-controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 10px 24px; border-radius: 40px; border: 1px solid rgba(15,23,42,0.08); box-shadow: 0 10px 30px rgba(15,23,42,0.09); }
+    .nav-btn { width: 40px; height: 40px; border: none; background: rgba(15,118,110,0.08); color: #0f766e; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .slide-dots { display: flex; gap: 8px; }
+    .slide-dots .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(15,23,42,0.14); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+    .slide-dots .dot.active { background: #0f766e; transform: scale(1.25); }
+    .slide-counter { font-size: 0.85rem; color: #64748b; min-width: 44px; text-align: center; }
+    .reveal { opacity: 0; transform: translateY(20px); }
+    .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); animation: float-slow 14s ease-in-out infinite; }
+    .blob:nth-child(2) { animation: float-drift 18s ease-in-out infinite; }
+    .blob:nth-child(3) { animation: float-slow 20s ease-in-out infinite reverse; }
+    @keyframes float-slow { 0% { transform: translate(0,0) scale(1);} 25% { transform: translate(46px,-28px) scale(1.08);} 50% { transform: translate(-24px,26px) scale(0.95);} 75% { transform: translate(24px,18px) scale(1.06);} 100% { transform: translate(0,0) scale(1);} }
+    @keyframes float-drift { 0% { transform: translate(0,0) scale(1);} 33% { transform: translate(-34px,-36px) scale(1.1);} 66% { transform: translate(20px,22px) scale(0.92);} 100% { transform: translate(0,0) scale(1);} }
+    @keyframes float { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-12px);} }
+    .slide::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); background-repeat:repeat; background-size:256px 256px; opacity:0.018; }
+    .slide::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background: radial-gradient(ellipse at center, transparent 52%, var(--color-vignette) 100%); }
+    .card { background: rgba(255,255,255,0.92); border: 1px solid rgba(15,23,42,0.08); border-radius: 24px; box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
+    .soft { background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.88)); }
+    .hero-emoji { animation: float 3s ease-in-out infinite; filter: drop-shadow(0 10px 26px rgba(15,118,110,0.18)); }
+    .qrbox { width: 190px; height: 190px; border-radius: 18px; display:flex; align-items:center; justify-content:center; background: repeating-linear-gradient(90deg,#0f172a 0 12px,#fff 12px 24px), repeating-linear-gradient(#0f172a 0 12px,#fff 12px 24px); background-blend-mode:multiply; border: 10px solid #fff; box-shadow: 0 12px 34px rgba(15,23,42,0.12); }
+    .bar-row { display:grid; grid-template-columns: 180px 1fr 70px; gap: 14px; align-items:center; }
+    .bar-track { height: 18px; border-radius: 999px; background: rgba(15,118,110,0.10); overflow: hidden; }
+    .bar-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #0f766e, #06b6d4); }
+    .speaker-toggle { position: fixed; top: 18px; right: 18px; z-index: 101; border: 1px solid rgba(15,23,42,0.08); background: rgba(255,255,255,0.94); border-radius: 999px; padding: 10px 16px; font-size: 13px; color: #0f172a; cursor: pointer; box-shadow: 0 8px 24px rgba(15,23,42,0.08); }
+    .notes { display:none; }
+    body.show-notes .notes-panel { display:block; }
+    .notes-panel { display:none; position: fixed; top: 70px; right: 18px; width: min(420px, 36vw); max-height: calc(100vh - 110px); overflow:auto; z-index: 101; background: rgba(255,255,255,0.98); border: 1px solid rgba(15,23,42,0.08); border-radius: 20px; padding: 18px 20px; box-shadow: 0 18px 45px rgba(15,23,42,0.14); }
+    .notes-panel h3 { margin: 0 0 8px; font-size: 1rem; }
+    .notes-panel p, .notes-panel li { font-size: 0.92rem; line-height: 1.45; color: #334155; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.2s !important; } }
+  </style>
+</head>
+<body>
+<button class="speaker-toggle" onclick="document.body.classList.toggle('show-notes'); renderNotes();">Speaker notes</button>
+<div class="notes-panel" id="notesPanel"></div>
+<div class="deck">
+  <div class="slide active" data-slide="1">
+    <div class="gradient-mesh"><div class="blob" style="width:430px;height:430px;top:-90px;right:-60px;background:#06b6d4;opacity:0.12"></div><div class="blob" style="width:310px;height:310px;bottom:-70px;left:-30px;background:#22c55e;opacity:0.11"></div><div class="blob" style="width:220px;height:220px;top:38%;left:14%;background:#0f766e;opacity:0.10"></div></div>
+    <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1"></canvas>
+    <div class="content text-center">
+      <div class="hero-emoji text-[112px] mb-4 reveal">🩺</div>
+      <p class="reveal uppercase tracking-[0.24em] text-teal-700 text-sm font-bold">UIMA Conference</p>
+      <h1 class="reveal text-[clamp(2.5rem,5.9vw,4.9rem)] font-extrabold tracking-tight mt-3 text-slate-900">Physical Activity Prescription</h1>
+      <p class="reveal text-[clamp(1.1rem,2vw,1.55rem)] text-cyan-700 font-semibold mt-3">What Every Clinician Should Know</p>
+      <p class="reveal text-slate-500 mt-6 text-lg">10-minute evidence-based update for doctors</p>
+      <div class="notes"><h3>Slide 1 notes</h3><ul><li>Open with: “Physical activity is one of the most powerful underused treatments we have.”</li><li>Frame the talk as practical rather than theoretical.</li><li>Tell the audience they will leave with a prescription structure they can use immediately.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="2">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-40px;background:#06b6d4;opacity:0.09"></div><div class="blob" style="width:230px;height:230px;bottom:-40px;left:-20px;background:#22c55e;opacity:0.07"></div></div>
+    <div class="content">
+      <div class="grid grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="reveal uppercase tracking-[0.18em] text-teal-700 text-sm font-bold">Audience engagement</p>
+          <h2 class="reveal text-5xl font-extrabold tracking-tight mt-3">QR code before</h2>
+          <div class="reveal card soft p-7 mt-6">
+            <p class="text-2xl font-bold text-slate-900">Opening poll</p>
+            <p class="text-slate-700 mt-3 text-lg">How often do you give specific, written physical activity advice in routine clinical practice?</p>
+            <ul class="mt-4 space-y-2 text-slate-700 text-lg">
+              <li>Never or rarely</li>
+              <li>Sometimes</li>
+              <li>Often</li>
+              <li>Almost always</li>
+            </ul>
+          </div>
+        </div>
+        <div class="reveal flex flex-col items-center gap-4">
+          <div class="qrbox"></div>
+          <p class="text-slate-500 text-sm">Swap in your Mentimeter, Slido, or conference poll QR code</p>
+        </div>
+      </div>
+      <div class="notes"><h3>Slide 2 notes</h3><ul><li>This establishes baseline confidence and gets the room involved early.</li><li>If there is no live polling software, use a show-of-hands alternative.</li><li>Tell them you will return to this question at the end.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="3">
+    <div class="gradient-mesh"><div class="blob" style="width:350px;height:350px;top:-70px;right:-40px;background:#22c55e;opacity:0.08"></div><div class="blob" style="width:250px;height:250px;bottom:-40px;left:-30px;background:#06b6d4;opacity:0.07"></div></div>
+    <div class="content">
+      <p class="reveal uppercase tracking-[0.18em] text-teal-700 text-sm font-bold">Why it matters</p>
+      <h2 class="reveal text-5xl font-extrabold tracking-tight mt-2">Benefits are broad and measurable</h2>
+      <div class="grid grid-cols-3 gap-6 mt-8">
+        <div class="reveal card p-8"><p class="text-5xl font-extrabold text-teal-700">20–30%</p><p class="text-slate-700 mt-3 text-lg">Higher risk of death in insufficiently active adults compared with sufficiently active adults.</p></div>
+        <div class="reveal card p-8"><p class="text-5xl font-extrabold text-teal-700">31%</p><p class="text-slate-700 mt-3 text-lg">Of adults globally were not meeting recommendations in 2022.</p></div>
+        <div class="reveal card p-8"><p class="text-5xl font-extrabold text-teal-700">1.8 bn</p><p class="text-slate-700 mt-3 text-lg">Adults worldwide are estimated to be insufficiently active.</p></div>
+      </div>
+      <div class="grid grid-cols-2 gap-6 mt-7">
+        <div class="reveal card p-7"><p class="font-bold text-slate-900 text-xl">Disease prevention</p><p class="text-slate-700 mt-2 text-lg">Physical activity helps prevent and manage cardiovascular disease, type 2 diabetes, and several cancers, and WHO estimates physical inactivity could cost public health systems about US$300 billion between 2020 and 2030 if not reduced.</p></div>
+        <div class="reveal card p-7"><p class="font-bold text-slate-900 text-xl">Mental health</p><p class="text-slate-700 mt-2 text-lg">It also improves wellbeing and reduces symptoms of depression and anxiety.</p></div>
+      </div>
+      <div class="notes"><h3>Slide 3 notes</h3><ul><li>Stress that physical activity is relevant across prevention, treatment, and long-term condition management.</li><li>Use the mortality statistic as the hook doctors remember.</li><li>Keep this slide brisk so you can spend more time on prescribing.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="4">
+    <div class="gradient-mesh"><div class="blob" style="width:330px;height:330px;top:-70px;right:-50px;background:#0f766e;opacity:0.08"></div><div class="blob" style="width:220px;height:220px;bottom:-40px;left:-20px;background:#22c55e;opacity:0.07"></div></div>
+    <div class="content">
+      <p class="reveal uppercase tracking-[0.18em] text-teal-700 text-sm font-bold">Recommendations</p>
+      <h2 class="reveal text-5xl font-extrabold tracking-tight mt-2">What should adults aim for?</h2>
+      <div class="grid grid-cols-2 gap-6 mt-8">
+        <div class="reveal card p-8"><p class="text-3xl font-extrabold text-slate-900">Aerobic target</p><p class="text-slate-700 mt-3 text-lg">150–300 minutes of moderate activity weekly, or 75–150 minutes vigorous activity, or an equivalent mix.</p></div>
+        <div class="reveal card p-8"><p class="text-3xl font-extrabold text-slate-900">Strength target</p><p class="text-slate-700 mt-3 text-lg">Muscle-strengthening activity on at least 2 days each week, alongside less sitting and more movement overall.</p></div>
+      </div>
+      <div class="grid grid-cols-3 gap-5 mt-6">
+        <div class="reveal card p-6"><p class="font-bold text-teal-700">Clinical message</p><p class="text-slate-700 mt-2">Some activity is better than none.</p></div>
+        <div class="reveal card p-6"><p class="font-bold text-teal-700">Behaviour change</p><p class="text-slate-700 mt-2">Benefits start before patients hit the full target.</p></div>
+        <div class="reveal card p-6"><p class="font-bold text-teal-700">Practical framing</p><p class="text-slate-700 mt-2">Walking, cycling, gardening, and stairs all count.</p></div>
+      </div>
+      <div class="notes"><h3>Slide 4 notes</h3><ul><li>Translate the guideline into plain clinical language.</li><li>Remind the audience not to present activity targets in an all-or-nothing way.</li><li>Emphasise that strength training is often forgotten and should be included.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="5">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-50px;background:#06b6d4;opacity:0.08"></div><div class="blob" style="width:240px;height:240px;bottom:-40px;left:-20px;background:#22c55e;opacity:0.07"></div></div>
+    <div class="content">
+      <p class="reveal uppercase tracking-[0.18em] text-teal-700 text-sm font-bold">Reality check</p>
+      <h2 class="reveal text-5xl font-extrabold tracking-tight mt-2">What people actually do</h2>
+      <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-8 items-center">
+        <div class="reveal card p-8">
+          <div class="space-y-5">
+            <div class="bar-row"><span class="font-semibold text-slate-700">Globally inactive</span><div class="bar-track"><div class="bar-fill" data-width="31"></div></div><span class="font-bold text-slate-700">31%</span></div>
+            <div class="bar-row"><span class="font-semibold text-slate-700">England inactive</span><div class="bar-track"><div class="bar-fill" data-width="27"></div></div><span class="font-bold text-slate-700">27%</span></div>
+            <div class="bar-row"><span class="font-semibold text-slate-700">Meet strength guide</span><div class="bar-track"><div class="bar-fill" data-width="45"></div></div><span class="font-bold text-slate-700">&lt;50%</span></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-5">
+          <div class="reveal card p-6"><p class="font-bold text-slate-900">Not evenly distributed</p><p class="text-slate-700 mt-2">Women are less active than men globally, and inactivity rises after age 60.</p></div>
+          <div class="reveal card p-6"><p class="font-bold text-slate-900">Clinical implication</p><p class="text-slate-700 mt-2">Those who may benefit most often need the most support, tailoring, and encouragement.</p></div>
+        </div>
+      </div>
+      <div class="notes"><h3>Slide 5 notes</h3><ul><li>Use this slide to show the implementation gap.</li><li>Point out that strength recommendations are poorly met and often under-discussed.</li><li>Highlight inequality rather than blaming individuals.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="6">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-50px;background:#0f766e;opacity:0.08"></div><div class="blob" style="width:240px;height:240px;bottom:-40px;left:-20px;background:#06b6d4;opacity:0.07"></div></div>
+    <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1"></canvas>
+    <div class="content">
+      <p class="reveal uppercase tracking-[0.18em] text-teal-700 text-sm font-bold">Practice gap</p>
+      <h2 class="reveal text-5xl font-extrabold tracking-tight mt-2">What clinicians actually do</h2>
+      <div class="grid grid-cols-3 gap-6 mt-8">
+        <div class="reveal card p-7"><p class="text-2xl font-extrabold text-slate-900">Identify</p><p class="text-slate-700 mt-3">Ask about activity directly. Do not rely on visual assumptions; use simple validated tools where appropriate.</p></div>
+        <div class="reveal card p-7"><p class="text-2xl font-extrabold text-slate-900">Tailor</p><p class="text-slate-700 mt-3">Advice should match condition, goals, symptoms, confidence, barriers, and preference.</p></div>
+        <div class="reveal card p-7"><p class="text-2xl font-extrabold text-slate-900">Signpost</p><p class="text-slate-700 mt-3">Brief advice is more likely to work when linked to a realistic next step and local options.</p></div>
+      </div>
+      <div class="reveal card p-7 mt-7 border-l-[6px] border-teal-700"><p class="text-xl text-slate-800">Most clinical advice is still vague — “be more active” — rather than specific, written, and actionable. The challenge is turning awareness into a repeatable clinical habit.</p></div>
+      <div class="notes"><h3>Slide 6 notes</h3><ul><li>Validate the barriers doctors face: short appointments, competing priorities, uncertainty about local options.</li><li>Then show that physical activity advice can still be brief, specific, and useful.</li><li>Position this as part of routine clinical care, not an optional extra.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="7">
+    <div class="gradient-mesh"><div class="blob" style="width:340px;height:340px;top:-60px;right:-50px;background:#22c55e;opacity:0.09"></div><div class="blob" style="width:220px;height:220px;bottom:-40px;left:-20px;background:#0f766e;opacity:0.07"></div></div>
+    <div class="content">
+      <p class="reveal uppercase tracking-[0.18em] text-teal-700 text-sm font-bold">Prescription model</p>
+      <h2 class="reveal text-5xl font-extrabold tracking-tight mt-2">A four-step PA prescription</h2>
+      <div class="grid grid-cols-4 gap-5 mt-8">
+        <div class="reveal card p-6"><p class="text-teal-700 font-extrabold text-xl">Assess</p><p class="text-slate-700 mt-2">Current activity, red flags, symptoms, barriers, confidence.</p></div>
+        <div class="reveal card p-6"><p class="text-teal-700 font-extrabold text-xl">Advise</p><p class="text-slate-700 mt-2">Link movement to the patient’s condition, risk, and goals.</p></div>
+        <div class="reveal card p-6"><p class="text-teal-700 font-extrabold text-xl">Agree</p><p class="text-slate-700 mt-2">Write a FITT plan: frequency, intensity, time, and type.</p></div>
+        <div class="reveal card p-6"><p class="text-teal-700 font-extrabold text-xl">Arrange</p><p class="text-slate-700 mt-2">Plan review, documentation, and signposting.</p></div>
+      </div>
+      <div class="grid grid-cols-[1.25fr_1fr] gap-6 mt-7">
+        <div class="reveal card p-7"><p class="font-bold text-slate-900 text-xl">Example prescription</p><p class="text-slate-700 mt-3 text-lg">Brisk walking, slightly breathless but still able to talk, for 10 minutes after lunch and dinner, 5 days per week for 2 weeks; build toward 30 minutes most days; add sit-to-stand or resistance-band exercises twice weekly.</p></div>
+        <div class="reveal card p-7"><p class="font-bold text-slate-900 text-xl">Why it works</p><p class="text-slate-700 mt-3 text-lg">Specific, written advice is easier to remember, discuss, and review than generic encouragement.</p></div>
+      </div>
+      <div class="notes"><h3>Slide 7 notes</h3><ul><li>This is the practical core of the talk, so pause here.</li><li>Show how FITT converts a good intention into a prescription.</li><li>If needed, add a safety line: start low, build gradually, adapt to symptoms and comorbidity.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="8">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-50px;background:#06b6d4;opacity:0.08"></div><div class="blob" style="width:240px;height:240px;bottom:-40px;left:-20px;background:#22c55e;opacity:0.07"></div></div>
+    <div class="content">
+      <p class="reveal uppercase tracking-[0.18em] text-teal-700 text-sm font-bold">Making it actionable</p>
+      <h2 class="reveal text-5xl font-extrabold tracking-tight mt-2">Local activities and referral routes</h2>
+      <div class="grid grid-cols-3 gap-6 mt-8">
+        <div class="reveal card p-7"><p class="text-3xl mb-2">🚶</p><p class="font-bold text-slate-900">Easy entry points</p><p class="text-slate-700 mt-2">Walking groups, parkrun UK, NHS Active 10, stairs, home circuits, and beginner Couch to 5K options.</p></div>
+        <div class="reveal card p-7"><p class="text-3xl mb-2">🏥</p><p class="font-bold text-slate-900">Clinical pathways</p><p class="text-slate-700 mt-2">Cardiac rehab, pulmonary rehab, falls prevention, strength-and-balance groups, and supervised exercise.</p></div>
+        <div class="reveal card p-7"><p class="text-3xl mb-2">📍</p><p class="font-bold text-slate-900">Localise this slide</p><p class="text-slate-700 mt-2">Add your trust, council, social prescribing team, leisure centres, and contact links before presenting.</p></div>
+      </div>
+      <div class="reveal card p-7 mt-7 border-l-[6px] border-emerald-500"><p class="text-xl text-slate-800">Advice is most powerful when the patient leaves with a next step that is realistic, nearby, and affordable.</p></div>
+      <div class="notes"><h3>Slide 8 notes</h3><ul><li>This slide is deliberately editable.</li><li>For your final version, plug in local pathways and named services.</li><li>That turns a good talk into a clinically useful one.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="9">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-60px;right:-40px;background:#0f766e;opacity:0.08"></div><div class="blob" style="width:220px;height:220px;bottom:-40px;left:-20px;background:#22c55e;opacity:0.07"></div></div>
+    <div class="content">
+      <p class="reveal uppercase tracking-[0.18em] text-teal-700 text-sm font-bold">Evidence base</p>
+      <h2 class="reveal text-5xl font-extrabold tracking-tight mt-2">References</h2>
+      <div class="grid grid-cols-1 gap-4 mt-8">
+        <div class="reveal card p-5"><p class="font-semibold text-slate-900">WHO. Guidelines on Physical Activity and Sedentary Behaviour. 2020.</p></div>
+        <div class="reveal card p-5"><p class="font-semibold text-slate-900">WHO. Physical activity fact sheet. Updated June 2024.</p></div>
+        <div class="reveal card p-5"><p class="font-semibold text-slate-900">NICE PH44. Physical activity: brief advice for adults in primary care.</p></div>
+        <div class="reveal card p-5"><p class="font-semibold text-slate-900">NHS. Physical activity guidelines for adults aged 19 to 64.</p></div>
+        <div class="reveal card p-5"><p class="font-semibold text-slate-900">NHS England. Harnessing the benefits of physical activity.</p></div>
+      </div>
+      <div class="notes"><h3>Slide 9 notes</h3><ul><li>Do not read these out in full.</li><li>Use this slide to reassure the audience that the talk is firmly guideline-based.</li><li>It is also useful to leave up during questions if asked about sources.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="10">
+    <div class="gradient-mesh"><div class="blob" style="width:430px;height:430px;top:-90px;right:-60px;background:#06b6d4;opacity:0.12"></div><div class="blob" style="width:300px;height:300px;bottom:-60px;left:-30px;background:#22c55e;opacity:0.11"></div><div class="blob" style="width:220px;height:220px;top:38%;left:16%;background:#0f766e;opacity:0.10"></div></div>
+    <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1"></canvas>
+    <div class="content text-center">
+      <div class="hero-emoji text-[96px] mb-4 reveal">📲</div>
+      <p class="reveal uppercase tracking-[0.22em] text-teal-700 text-sm font-bold">Takeaway and close</p>
+      <h2 class="reveal text-[clamp(2.2rem,5vw,4.3rem)] font-extrabold tracking-tight mt-2 text-slate-900">QR code after</h2>
+      <div class="grid grid-cols-[1fr_auto] gap-10 items-center mt-8 max-w-4xl mx-auto">
+        <div class="reveal text-left card p-8">
+          <p class="text-2xl font-bold text-slate-900">Link this to:</p>
+          <ul class="mt-4 space-y-3 text-slate-700 text-lg">
+            <li>One-page prescription summary</li>
+            <li>Local activity directory</li>
+            <li>Patient handout or resource page</li>
+            <li>Commitment poll: Will you prescribe PA more routinely?</li>
+          </ul>
+        </div>
+        <div class="reveal flex flex-col items-center gap-4">
+          <div class="qrbox"></div>
+          <p class="text-slate-500 text-sm">Replace with your final conference resource QR code</p>
+        </div>
+      </div>
+      <p class="reveal text-xl text-slate-700 mt-8">Make activity advice brief, specific, and routine.</p>
+      <div class="notes"><h3>Slide 10 notes</h3><ul><li>Close with one clear call to action: prescribe movement as intentionally as you prescribe medicines.</li><li>Return briefly to the opening poll and note that the aim is greater confidence and consistency.</li><li>Leave this slide on screen for questions.</li></ul></div>
+    </div>
+  </div>
+</div>
+<div class="nav-controls"><button class="nav-btn" aria-label="Previous slide" onclick="changeSlide(-1)">&#8249;</button><div class="slide-dots" id="dots"></div><button class="nav-btn" aria-label="Next slide" onclick="changeSlide(1)">&#8250;</button><span class="slide-counter" id="counter">1 / 10</span></div>
+<script>
+let current = 1; const total = document.querySelectorAll('.slide').length; const dotsContainer = document.getElementById('dots'); const counter = document.getElementById('counter');
+for (let i = 1; i <= total; i++) { const dot = document.createElement('div'); dot.className = 'dot' + (i === 1 ? ' active' : ''); dot.onclick = () => goToSlide(i); dotsContainer.appendChild(dot); }
+function goToSlide(n) { const prev = document.querySelector('.slide.active'); const next = document.querySelector(`.slide[data-slide="${n}"]`); if (prev) prev.classList.remove('active'); if (next) { next.classList.add('active'); animateSlide(next); } current = n; updateNav(); renderNotes(); }
+function changeSlide(dir) { let next = current + dir; if (next < 1) next = total; if (next > total) next = 1; goToSlide(next); }
+function updateNav() { document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i + 1 === current)); counter.textContent = current + ' / ' + total; }
+document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); } if (e.key.toLowerCase() === 'n') { document.body.classList.toggle('show-notes'); renderNotes(); } });
+let touchStartX = 0; document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }); document.addEventListener('touchend', (e) => { const diff = touchStartX - e.changedTouches[0].clientX; if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1); });
+function animateSlide(slide) { slide.querySelectorAll('.reveal').forEach((el, i) => { el.style.transition='none'; el.style.opacity='0'; el.style.transform='translateY(20px)'; el.offsetHeight; const delay=i*0.08; el.style.transition=`opacity 0.35s ease ${delay}s, transform 0.35s ease ${delay}s`; el.style.opacity='1'; el.style.transform='translateY(0px)'; }); animateSlideEffects(slide); }
+function animateSlideEffects(slide) { slide.querySelectorAll('.bar-fill:not(.fill-init)').forEach((bar, i) => { bar.classList.add('fill-init'); bar.style.width='0%'; bar.style.transition=`width 0.6s ease ${i*0.1}s`; bar.offsetHeight; bar.style.width = bar.dataset.width + '%'; }); }
+function renderNotes() { const panel = document.getElementById('notesPanel'); const active = document.querySelector('.slide.active .notes'); panel.innerHTML = active ? active.innerHTML : ''; }
+window.initParticles = function(canvas, options) { if (!canvas) return; const ctx = canvas.getContext('2d'); function resize(){ canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; } resize(); window.addEventListener('resize', resize); const interactive = options.interactive !== false; const count = options.count || (interactive ? 40 : 18); let mx = -1000, my = -1000; const particles = Array.from({ length: count }, () => ({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx:(Math.random()-0.5)*0.25, vy:(Math.random()-0.5)*0.25, size:Math.random()*2.4+0.8, alpha:Math.random()*0.22+0.08 })); if (interactive) { canvas.addEventListener('mousemove', (e) => { const rect = canvas.getBoundingClientRect(); mx = e.clientX - rect.left; my = e.clientY - rect.top; }); canvas.addEventListener('mouseleave', () => { mx = -1000; my = -1000; }); } (function animate(){ ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { if (interactive) { const dx = p.x - mx, dy = p.y - my, dist = Math.sqrt(dx*dx + dy*dy) || 1; if (dist < 110) { const force = (110 - dist)/110 * 1.4; p.vx += (dx/dist)*force*0.08; p.vy += (dy/dist)*force*0.08; } } p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0; if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fillStyle = `rgba(15,118,110,${p.alpha})`; ctx.fill(); }); requestAnimationFrame(animate); })(); };
+document.querySelectorAll('.particle-canvas').forEach(c => window.initParticles(c, { interactive: true, count: 40 }));
+document.querySelectorAll('.particle-canvas-ambient').forEach(c => window.initParticles(c, { interactive: false, count: 18 }));
+try { animateSlide(document.querySelector('.slide.active')); renderNotes(); } catch(e) {}
+</script>
+</body>
+</html>
